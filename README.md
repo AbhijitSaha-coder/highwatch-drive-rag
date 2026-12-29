@@ -130,6 +130,10 @@ curl -X POST http://127.0.0.1:8000/ask \
 
 ---
 
+## Sample Outputs & Evaluation
+
+See [SAMPLE_OUTPUTS.md](SAMPLE_OUTPUTS.md) for captured live JSON responses from **SentenceTransformers (`all-MiniLM-L6-v2`) + FAISS + Ollama (`llama3.2:3b`)** including prompt-injection defense, synonym retrieval, PDF table extraction, and incremental sync.
+
 ## Run Tests, Evaluation & Docker
 
 ```bash
