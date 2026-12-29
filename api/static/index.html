@@ -288,6 +288,21 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .scope-note strong { color: var(--ink); font-weight: 600; }
+    .quick-toggles { display: flex; align-items: center; gap: 6px; }
+    .chip-toggle {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-secondary);
+      font-size: 11.5px; font-weight: 560; cursor: pointer;
+      user-select: none; transition: all 0.14s ease;
+    }
+    .chip-toggle:hover { border-color: var(--accent); color: var(--ink); }
+    .chip-toggle.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     /* Popover Filter Menu */
     .popover {
@@ -592,6 +607,10 @@
         <div class="scope-note" id="scopeNote">Scope: <strong>Active folders</strong></div>
       </div>
       <div class="bar-right">
+        <div class="quick-toggles">
+          <button class="chip-toggle on" id="chipArchive" type="button" title="Exclude Archive/ folder">No Archive</button>
+          <button class="chip-toggle" id="chipRestricted" type="button" title="Exclude Restricted/ folder">No Restricted</button>
+        </div>
         <button class="btn btn-outline" id="filterBtn" type="button">Filters</button>
         <button class="btn btn-quiet" id="newThreadBtn" type="button">New</button>
         <button class="btn btn-quiet" id="themeBtn" type="button">Dark</button>
@@ -726,6 +745,8 @@
       scope.append("Scope: ");
       scope.append(el("strong", "", file || (excl.length ? `Excluding ${excl.join(", ")}` : "All Drive files")));
       $("filterSummary").textContent = `${excl.length ? excl.join(" & ") + " excluded" : "All folders"} · ${$("hybridToggle").checked ? "Hybrid ranking" : "Vector only"}`;
+      $("chipArchive").classList.toggle("on", $("exclArchive").checked);
+      $("chipRestricted").classList.toggle("on", $("exclRestricted").checked);
       document.querySelectorAll(".file-row").forEach(r => r.classList.toggle("active", Boolean(file) && r.dataset.file === file));
     }
 
@@ -1135,6 +1156,8 @@
     });
 
     $("docFilter").addEventListener("input", renderKB);
+    $("chipArchive").addEventListener("click", () => { $("exclArchive").checked = !$("exclArchive").checked; updateScope(); });
+    $("chipRestricted").addEventListener("click", () => { $("exclRestricted").checked = !$("exclRestricted").checked; updateScope(); });
     ["exclArchive", "exclRestricted", "hybridToggle", "fileScope"].forEach(id => $(id).addEventListener("change", updateScope));
 
     $("cancelDelBtn").addEventListener("click", () => { pendingDel = null; $("confirmDialog").close(); });
