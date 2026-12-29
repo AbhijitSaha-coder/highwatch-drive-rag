@@ -681,7 +681,8 @@
     let toastTimer = null;
     let pollTimer = null;
     let threads = loadThreads();
-    let activeId = threads[0]?.id || newThread(false);
+    let activeId = threads[0]?.id || null;
+    if (!activeId) newThread(false);
 
     function loadThreads() {
       try {
