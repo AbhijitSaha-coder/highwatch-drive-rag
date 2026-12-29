@@ -64,7 +64,8 @@ GDRIVE_AUTH_MODE=mock MOCK_DRIVE_DIR=nimbus_sample_data/drive_upload \
   uvicorn api.main:app --reload
 ```
 
-Swagger UI: `http://127.0.0.1:8000/docs`
+- **Web UI:** Open `http://127.0.0.1:8000/` for the interactive ChatGPT-over-Google-Drive workspace (sync, folder toggles, file scoping, expandable citations, dark/light mode).
+- **Swagger UI:** `http://127.0.0.1:8000/docs`
 
 ---
 

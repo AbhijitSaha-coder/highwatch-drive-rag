@@ -8,6 +8,7 @@ from collections import OrderedDict
 from datetime import datetime, timezone
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 import config as C
@@ -264,6 +265,15 @@ class AskIn(BaseModel):
     folder_path: str | None = None
     exclude_folders: list[str] | None = None
     hybrid: bool | None = None
+
+
+STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+
+
+@app.get("/", include_in_schema=False)
+def web_ui():
+    """Serve the interactive ChatGPT-over-Google-Drive web interface."""
+    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 
 @app.get("/health")
