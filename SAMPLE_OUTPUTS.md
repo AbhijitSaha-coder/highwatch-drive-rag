@@ -308,3 +308,58 @@ cached: True
     "cached": false
 }
 ```
+
+---
+
+## 11. Live Google Drive Sync (OAuth 2.0) — `POST /sync-drive`
+```json
+{
+    "status": "synced",
+    "auth_mode": "oauth",
+    "added": [
+        "drive_upload/Edge_Cases/Cafeteria_Notice_latin1.txt",
+        "drive_upload/Edge_Cases/Supplier_Email.txt",
+        "drive_upload/HR/Leave_Policy.docx",
+        "drive_upload/HR/Employee_Handbook.pdf",
+        "drive_upload/Restricted/Leadership_Compensation.txt",
+        "drive_upload/Archive/Refund_Policy_2024.pdf",
+        "drive_upload/Archive/Copy of security steps FINAL(2).txt",
+        "drive_upload/Policies/Refund_Policy.pdf",
+        "drive_upload/Policies/Compliance_Policy.docx",
+        "drive_upload/Policies/Travel_Expense_Policy.pdf",
+        "drive_upload/SOPs/IT_Security_SOP.txt"
+    ],
+    "updated": [],
+    "renamed": [],
+    "skipped": [],
+    "removed": [],
+    "failed": [
+        {
+            "file_name": "Corrupt_Report.pdf",
+            "folder_path": "drive_upload/Edge_Cases",
+            "reason": "corrupt_pdf",
+            "detail": "Failed to open PDF: Failed to open stream"
+        },
+        {
+            "file_name": "Vendor_Agreement_Scanned.pdf",
+            "folder_path": "drive_upload/Edge_Cases",
+            "reason": "scanned_pdf_no_text",
+            "detail": "PDF contains no extractable text (possibly a scanned image PDF)."
+        },
+        {
+            "file_name": "Empty_Notes.txt",
+            "folder_path": "drive_upload/Edge_Cases",
+            "reason": "empty_document",
+            "detail": "File is empty (0 bytes)."
+        },
+        {
+            "file_name": "Board_Minutes_Locked.pdf",
+            "folder_path": "drive_upload/Edge_Cases",
+            "reason": "encrypted_pdf",
+            "detail": "PDF is password-protected."
+        }
+    ],
+    "total_documents": 11,
+    "total_chunks": 38
+}
+```
