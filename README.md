@@ -1,5 +1,7 @@
 # Highwatch Drive RAG
 
+> **Demo Video:** [Watch the Live Demo Walkthrough on Google Drive](https://drive.google.com/file/d/1OCWTz7iWF_4fKmCFRAWO1j0K1XaYQ53t/view?usp=sharing)
+
 A production-minded RAG knowledge assistant that connects to **Google Drive**, recursively fetches **PDF / Google Docs / DOCX / TXT / MD** files, incrementally chunks and embeds them into **FAISS** (with automatic NumPy cosine fallback), blends vector similarity with **BM25-lite hybrid search**, and answers user questions grounded strictly in those documents with source citations.
 
 ---
