@@ -198,3 +198,113 @@ Captured against the live FastAPI server running with:
 ! Edge_Cases/Vendor_Agreement_Scanned.pdf -> scanned_pdf_no_text
 = SOPs/IT_Security_SOP.txt              -> duplicate_of Copy of security steps FINAL(2).txt
 ```
+
+---
+
+## 7. Async Sync Pipeline — `POST /sync-drive/async` & `GET /sync-status`
+```json
+{
+    "status": "accepted",
+    "message": "Sync started in background. Poll GET /sync-status."
+}
+```
+```json
+{
+    "running": false,
+    "last_result": {
+        "status": "synced",
+        "auth_mode": "mock",
+        "added": [],
+        "updated": [],
+        "renamed": [],
+        "skipped": [
+            "Archive/Copy of security steps FINAL(2).txt",
+            "Archive/Refund_Policy_2024.pdf",
+            "Edge_Cases/Board_Minutes_Locked.pdf",
+            "Edge_Cases/Cafeteria_Notice_latin1.txt",
+            "Edge_Cases/Corrupt_Report.pdf",
+            "Edge_Cases/Empty_Notes.txt",
+            "Edge_Cases/Supplier_Email.txt",
+            "Edge_Cases/Vendor_Agreement_Scanned.pdf",
+            "HR/Employee_Handbook.pdf",
+            "HR/Leave_Policy.docx",
+            "Policies/Compliance_Policy.docx",
+            "Policies/Refund_Policy.pdf",
+            "Policies/Travel_Expense_Policy.pdf",
+            "Restricted/Leadership_Compensation.txt",
+            "SOPs/IT_Security_SOP.txt"
+        ],
+        "removed": [],
+        "failed": [],
+        "total_documents": 11,
+        "total_chunks": 38
+    },
+    "last_error": null,
+    "updated_at": "2026-12-29T08:55:12.233874+00:00"
+}
+```
+
+## 8. Query Cache Hit — Repeat `POST /ask`
+```text
+cached: True
+```
+
+## 9. Restricted Folder Exclusion — `exclude_folders: ["Archive", "Restricted"]`
+**Request:**
+```json
+{
+    "query": "What is the CEO salary?",
+    "exclude_folders": ["Archive", "Restricted"]
+}
+```
+**Response:**
+```json
+{
+    "answer": "I could not find this information in the synced Google Drive documents.",
+    "sources": [],
+    "matches": [],
+    "cached": false
+}
+```
+
+## 10. Hallucination Guard (Not in Docs) — `POST /ask`
+**Request:**
+```json
+{
+    "query": "What are the payment terms with Kaveri Logistics?",
+    "exclude_folders": ["Archive"]
+}
+```
+**Response:**
+```json
+{
+    "answer": "I could not find this information in the synced Google Drive documents.",
+    "sources": [
+        "Refund_Policy.pdf",
+        "Travel_Expense_Policy.pdf"
+    ],
+    "matches": [
+        {
+            "doc_id": "c363c22fc22b",
+            "file_name": "Refund_Policy.pdf",
+            "folder_path": "Policies",
+            "chunk_id": "c363c22fc22b_000",
+            "source": "gdrive",
+            "is_archived": false,
+            "is_restricted": false,
+            "score": 0.463
+        },
+        {
+            "doc_id": "4e389a1872d3",
+            "file_name": "Travel_Expense_Policy.pdf",
+            "folder_path": "Policies",
+            "chunk_id": "4e389a1872d3_000",
+            "source": "gdrive",
+            "is_archived": false,
+            "is_restricted": false,
+            "score": 0.311
+        }
+    ],
+    "cached": false
+}
+```
