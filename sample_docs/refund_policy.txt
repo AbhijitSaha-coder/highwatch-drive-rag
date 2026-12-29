@@ -1,0 +1,13 @@
+Highwatch AI — Refund Policy (Effective Jan 2026)
+
+1. Eligibility Window
+Customers may request a full refund within 30 calendar days of the original purchase date for annual plans, and within 14 calendar days for monthly subscription plans.
+
+2. Non-Refundable Items
+Custom enterprise onboarding fees, dedicated GPU setup charges, and third-party API usage credits already consumed are non-refundable.
+
+3. How to Request a Refund
+To initiate a refund, email billing@highwatch.ai with your invoice number, registered account email, and a brief reason for cancellation. Our billing team responds within 2 business days.
+
+4. Processing Time
+Once approved, refunds are issued back to the original payment method within 5 to 7 business days. Bank settlement times may vary by region.

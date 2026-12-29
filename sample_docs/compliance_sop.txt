@@ -1,0 +1,13 @@
+Highwatch AI — Compliance & Security SOP
+
+1. Data Access Control
+All production data and synced Google Drive documents must be protected using role-based access control (RBAC) and least-privilege service accounts. Shared passwords are strictly prohibited.
+
+2. Encryption Standards
+Customer documents must be encrypted in transit using TLS 1.3 and encrypted at rest using AES-256. API keys and OAuth tokens must never be committed to Git repositories.
+
+3. Audit Logging & Retention
+Every document sync, deletion request, and policy access event must be recorded in immutable audit logs retained for 180 days. Deleted customer data must be purged from vector indexes within 24 hours.
+
+4. Incident Escalation
+Any suspected security breach or data exposure must be reported to security@highwatch.ai within 1 hour of detection so containment procedures can begin immediately.
